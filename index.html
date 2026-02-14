@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi vidaaa 🌸</title>
+    <style>
+        :root {
+            --rapunzel-purple: #6a1b9a;
+            --rapunzel-gold: #ffd700;
+            --soft-pink: #fce4ec;
+        }
+
+        * { box-sizing: border-box; touch-action: manipulation; }
+        
+        body {
+            background: var(--soft-pink);
+            font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: var(--rapunzel-purple);
+        }
+
+        .game-container {
+            width: 90%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(106, 27, 154, 0.2);
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .step { display: none; animation: fadeIn 0.5s; }
+        .active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 1.5rem; margin-bottom: 15px; }
+        .btn {
+            background: var(--rapunzel-purple);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        /* Flor de Rapunzel Detallada */
+        .flower-detailed {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            filter: drop-shadow(0 0 15px var(--rapunzel-gold));
+            animation: magicGlow 2s infinite alternate;
+        }
+
+        @keyframes magicGlow {
+            from { filter: drop-shadow(0 0 10px gold); transform: scale(1); }
+            to { filter: drop-shadow(0 0 30px yellow); transform: scale(1.05); }
+        }
+
+        /* Estilos específicos de mini juegos */
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .dot { width: 50px; height: 50px; background: #ce93d8; border-radius: 50%; margin: auto; }
+        .tap-zone { font-size: 50px; user-select: none; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div id="step1" class="step active">
+        <h1>¡Mi vidaaa! ❤️</h1>
+        <p>Para ver tu sorpresa, debemos superar 10 niveles de amor.</p>
+        <button class="btn" onclick="next(1)">¡Empezar!</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h1>Nivel 1: Atrapa el beso</h1>
+        <div id="kiss" style="font-size: 40px; position: relative; cursor: pointer;" onclick="next(2)">💋</div>
+    </div>
+
+    <div id="step3" class="step">
+        <h1>Nivel 2: ¿Cuánto me amas?</h1>
+        <button class="btn" onclick="next(3)">Mucho</button>
+        <button class="btn" onclick="next(3)">Demasiado</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h1>Nivel 3: Toca 5 veces el corazón</h1>
+        <div class="tap-zone" onclick="tapCount(5)">❤️</div>
+        <p id="taps">Faltan: 5</p>
+    </div>
+
+    <div id="step5" class="step">
+        <h1>Nivel 4: No me dejes</h1>
+        <button id="runBtn" class="btn" style="position: absolute;">Tócame</button>
+        <div style="height: 100px;"></div>
+    </div>
+
+    <div id="step6" class="step">
+        <h1>Nivel 5: Busca la flor mágica</h1>
+        <div style="font-size: 30px;">
+            <span onclick="alert('Casi!')">🥀</span>
+            <span onclick="next(6)">🌸</span>
+            <span onclick="alert('Nop')">🌻</span>
+        </div>
+    </div>
+
+    <div id="step7" class="step">
+        <h1>Nivel 6: Desliza para dar un abrazo</h1>
+        <input type="range" min="0" max="100" value="0" oninput="if(this.value==100)next(7)">
+        <p>——————— 🫂 ———————</p>
+    </div>
+
+    <div id="step8" class="step">
+        <h1>Nivel 7: Revienta el globo</h1>
+        <div style="font-size: 60px; cursor: pointer;" onclick="next(8)">🎈</div>
+    </div>
+
+    <div id="step9" class="step">
+        <h1>Nivel 8: ¿Eres el amor de mi vida?</h1>
+        <button class="btn" onclick="next(9)">Sí, por siempre</button>
+    </div>
+
+    <div id="step10" class="step">
+        <h1>Nivel 9: Cargando flores...</h1>
+        <p>Toca rápido para llenar de energía ⚡</p>
+        <div class="tap-zone" onclick="tapCount2(10)">✨</div>
+        <p id="taps2">Faltan: 10</p>
+    </div>
+
+    <div id="step11" class="step">
+        <h1>Nivel 10: ¡Lo lograste!</h1>
+        <button class="btn" onclick="showFinal()">Ver mi regalo</button>
+    </div>
+
+    <div id="final" class="step">
+        <svg class="flower-detailed" viewBox="0 0 100 100">
+            <defs>
+                <radialGradient id="grad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#fff176;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" />
+                </radialGradient>
+            </defs>
+            <path d="M50 50 Q50 85 50 98" stroke="#2e7d32" stroke-width="3" fill="none" />
+            <path d="M50 80 Q70 70 65 90" fill="#4caf50" />
+            <path d="M50 80 Q30 70 35 90" fill="#4caf50" />
+            <g id="sun-petals">
+                <circle cx="50" cy="50" r="10" fill="url(#grad)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(0 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(45 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(90 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(135 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(180 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(225 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(270 50 50)" />
+                <path fill="url(#grad)" d="M50 10 C55 25 65 35 50 45 C35 35 45 25 50 10" transform="rotate(315 50 50)" />
+            </g>
+        </svg>
+        <div class="message">
+            “ti amoooooo y espero que algún día pueda darte muchas floressss” 🌸✨
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+
+    function next(step) {
+        document.getElementById('step' + step).classList.remove('active');
+        currentStep = step + 1;
+        document.getElementById('step' + currentStep).classList.add('active');
+        
+        if(currentStep === 5) initRunBtn();
+    }
+
+    // Lógica para contar toques
+    let count1 = 5;
+    function tapCount(n) {
+        count1--;
+        document.getElementById('taps').innerText = "Faltan: " + count1;
+        if(count1 <= 0) next(4);
+    }
+
+    let count2 = 10;
+    function tapCount2(n) {
+        count2--;
+        document.getElementById('taps2').innerText = "Faltan: " + count2;
+        if(count2 <= 0) next(10);
+    }
+
+    // Botón que huye
+    function initRunBtn() {
+        const btn = document.getElementById('runBtn');
+        const move = () => {
+            btn.style.top = Math.random() * 200 + 'px';
+            btn.style.left = Math.random() * 200 + 'px';
+        };
+        btn.addEventListener('touchstart', (e) => {
+            move();
+            // A la tercera vez se deja atrapar
+            btn.onclick = () => next(5);
+        });
+    }
+
+    function showFinal() {
+        document.getElementById('step11').classList.remove('active');
+        document.getElementById('final').classList.add('active');
+        confetti();
+    }
+
+    function confetti() {
+        setInterval(() => {
+            const div = document.createElement('div');
+            div.innerHTML = "🌸";
+            div.style.position = "fixed";
+            div.style.left = Math.random() * 100 + "vw";
+            div.style.top = "-50px";
+            div.style.fontSize = "25px";
+            div.style.animation = "fall 3s linear forwards";
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }, 200);
+    }
+</script>
+
+<style>
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+
+</body>
+</html>
